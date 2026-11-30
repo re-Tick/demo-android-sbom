@@ -1,0 +1,27 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    ext {
+        kotlin_version = '1.9.22'
+    }
+
+    dependencies {
+        // Customer used 8.0.1; 8.5.0 is used here for Gradle 8.9 + JDK 17/21 compatibility
+        classpath 'com.android.tools.build:gradle:8.5.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath "androidx.navigation:navigation-safe-args-gradle-plugin:2.7.7"
+    }
+}
+
+plugins {
+    id "org.sonarqube" version "4.4.1.3373"
+}
+
+apply from: 'dependencies.gradle'
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
